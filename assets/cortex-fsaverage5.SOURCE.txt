@@ -1,0 +1,9 @@
+FreeSurfer fsaverage5 averaged human pial surface, left and right hemispheres.
+Source files distributed in Nilearn:
+https://github.com/nilearn/nilearn/tree/main/nilearn/datasets/data/fsaverage5
+https://nilearn.github.io/dev/modules/description/fsaverage5.html
+
+The local asset repacks pial_left.gii.gz and pial_right.gii.gz into a gzip stream.
+The mesh topology is preserved. Coordinates are rotated for display and
+quantized at 1/64 millimeter. This is a population template for the cerebral
+cortex. It is not a scan of the person shown in the site's photograph.

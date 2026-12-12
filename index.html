@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Adrian Mehran</title>
+    <title>Adrian Mehran | IB Student, Research &amp; Leadership</title>
     <meta
       name="description"
-      content="Adrian Mehran is a Grade 11 IB Diploma student in Nice, France, interested in neuroscience, AI in medicine, leadership, and global health. Explore his CV, research, and projects."
+      content="Adrian Mehran is an IB Diploma student at the International School of Nice. View his CV, medical AI research, clinical internships, and student leadership."
     />
     <link rel="canonical" href="https://adrianmehran.github.io/" />
-    
+
     <!-- Structured data (SEO) -->
     <script type="application/ld+json">
     {
@@ -17,7 +17,7 @@
       "@type": "Person",
       "name": "Adrian Mehran",
       "url": "https://adrianmehran.github.io/",
-      "image": "https://adrianmehran.github.io/img/adrian_portrait.jpg",
+      "image": "https://adrianmehran.github.io/img/contact-portrait.webp",
       "sameAs": [
         "https://github.com/adrianmehran"
       ],
@@ -39,20 +39,21 @@
 
     <!-- Favicon (browser, mobile, and PWA support) -->
     <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon/android-chrome-192x192.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png" />
     <link rel="shortcut icon" href="./favicon/favicon.ico" />
     <link rel="manifest" href="./favicon/site.webmanifest" />
 
-    <!-- Clean, modern typefaces -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="assets/fonts/epilogue-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=16" />
   </head>
 
   <body>
@@ -61,16 +62,20 @@
     <!-- Top Nav -->
     <header class="topbar" role="banner">
       <div class="wrap topbar__inner">
-        <div class="topbar__brandSlot">
-          <img src="img/logo.png" alt="Logo" class="logo" />
-
-          <a class="brand" href="#home" aria-label="Go to top" data-i18n-attr="aria-label:brand.aria">
-            <span class="brand__name">Adrian Mehran</span>
-            <span class="brand__tag" data-i18n="brand.tag">Student · Research & Leadership</span>
-          </a>
-        </div>
+        <a class="brand" href="#home">
+          <img src="img/logo-208.webp" alt="" class="logo" width="208" height="203" fetchpriority="low" />
+          <span>Adrian Mehran</span>
+        </a>
 
         <nav class="nav" aria-label="Primary" data-i18n-attr="aria-label:nav.aria">
+          <button
+            class="nav__langToggle nav__langToggle--mobile"
+            type="button"
+            data-language-toggle
+            aria-label="FR: Switch to French"
+          >
+            FR
+          </button>
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navMenu">
             <span class="nav__toggleLine"></span>
             <span class="nav__toggleLine"></span>
@@ -80,6 +85,7 @@
 
           <div id="navMenu" class="nav__menu">
             <div class="nav__sections" aria-label="Page sections">
+              <a class="nav__link" href="#profile" data-i18n="nav.profile">Profile</a>
               <a class="nav__link" href="#education" data-i18n="nav.education">Education</a>
               <a class="nav__link" href="#research" data-i18n="nav.research">Research</a>
               <a class="nav__link" href="#leadership" data-i18n="nav.leadership">Leadership</a>
@@ -94,20 +100,18 @@
                 class="nav__link nav__langToggle"
                 type="button"
                 data-language-toggle
-                aria-label="Switch language to French"
+                aria-label="FR: Switch to French"
               >
                 FR
               </button>
               <a
-                class="nav__link nav__link--cta nav__link--cv"
+                class="nav__link nav__link--cv btn btn--primary"
                 href="assets/Adrian_Mehran_CV_Eng.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cv-link
                 data-i18n="nav.download"
-              >
-                Download CV
-              </a>
+              >Download CV</a>
             </div>
           </div>
         </nav>
@@ -115,132 +119,144 @@
     </header>
 
     <main id="content">
-      <!-- HERO -->
-      <section id="home" class="hero">
+      <div class="hero-sequence" id="home">
+      <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero__grid">
-          <div class="hero__left reveal">
-            <p class="eyebrow" data-i18n="hero.location">Nice, France</p>
-            <h1 class="hero__title" data-i18n="hero.title">
-              Aspiring neurosurgeon building at the intersection of
-              <span class="accent">medicine</span> and
-              <span class="accent">technology</span>.
+          <div class="hero__copy">
+            <h1 class="hero__title" id="hero-title">
+              <span class="hero__line"><span>Adrian</span></span>
+              <span class="hero__line"><span>Mehran</span></span>
             </h1>
-            <p class="hero__subtitle" data-i18n="hero.subtitle">
-              Research interests: Neuroscience, Artificial Intelligence in Medicine, Surgical
-              Innovation, Bioethics, and Global Health.
+            <p class="hero__statement" data-i18n="hero.statement">
+              Aspiring neurosurgeon building at the intersection of
+              <span class="accent">medicine</span>, <span class="accent">technology</span>, and
+              <span class="accent">public policy</span>.
             </p>
-
+            <p class="hero__school" data-i18n="hero.school">Grade 11 IB Diploma student at the International School of Nice.</p>
             <div class="hero__actions">
               <a
-                class="btn btn--primary"
+                class="hero__magnet"
                 href="assets/Adrian_Mehran_CV_Eng.pdf"
                 download
                 data-cv-link
-                data-i18n="hero.download"
-              >
-                Download CV
+              ><span class="btn btn--primary" data-i18n="hero.download">Download CV</span></a>
+              <a class="hero__magnet" href="#contact">
+                <span class="btn btn--ghost" data-i18n="hero.contact">Get in touch</span>
               </a>
-              <a class="btn btn--ghost" href="#contact" data-i18n="hero.contact">Get in touch</a>
-            </div>
-
-            <div class="hero__meta">
-              <div class="metaCard">
-                <div class="metaCard__label" data-i18n="hero.meta.academicLabel">Academic standing</div>
-                <div class="metaCard__value" data-i18n="hero.meta.academicValue">Ranked 1st in cohort, 7.0/7.0 GPA</div>
-              </div>
-              <div class="metaCard">
-                <div class="metaCard__label" data-i18n="hero.meta.languagesLabel">Languages</div>
-                <div class="metaCard__value">EN · FR · FA · ES</div>
-              </div>
             </div>
           </div>
 
-          <aside class="hero__right reveal" aria-label="Profile" data-i18n-attr="aria-label:profile.aria">
-            <div class="profileCard">
-              <div class="profileCard__avatar">
-                <img
-                  class="avatarImg"
-                  src="img/adrian_portrait.jpg"
-                  alt="Portrait of Adrian Mehran"
-                  data-i18n-attr="alt:profile.avatarAlt"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="profileCard__body">
-                <h2 class="profileCard__name">Adrian Mehran</h2>
-                <p class="profileCard__role" data-i18n="profile.role">
-                  · Grade 11 IB Diploma Student
-                </p>
-
-                <ul class="infoList" aria-label="Contact links" data-i18n-attr="aria-label:profile.contactLinks">
-                  <li class="infoItem">
-                    <span class="infoIcon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-                        <path
-                          d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                        />
-                        <path
-                          d="M12 11.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                        />
-                      </svg>
-                    </span>
-                    <span class="infoText" data-i18n="profile.school">International School of Nice, France</span>
-                  </li>
-
-                  <li class="infoItem">
-                    <span class="infoIcon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-                        <path
-                          d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                        />
-                        <path
-                          d="m6.5 7.5 5.5 4 5.5-4"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <a class="infoLink" href="mailto:adrian.mehran11@gmail.com" data-i18n="profile.email">Email</a>
-                  </li>
-
-                  <li class="infoItem">
-                    <span class="infoIcon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                        <path
-                          d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.92 3.19 9.1 7.62 10.58.56.1.76-.24.76-.54v-2c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.43-2.22 1.13-3-.12-.28-.49-1.41.1-2.94 0 0 .92-.29 3.02 1.15.88-.25 1.82-.37 2.75-.38.93 0 1.87.13 2.75.38 2.1-1.44 3.02-1.15 3.02-1.15.59 1.53.22 2.66.1 2.94.7.78 1.13 1.78 1.13 3 0 4.27-2.6 5.22-5.08 5.49.39.34.74 1.02.74 2.06v3.05c0 .3.2.65.77.54 4.43-1.48 7.62-5.66 7.62-10.58C23.25 5.48 18.27.5 12 .5Z"
-                        />
-                      </svg>
-                    </span>
-                    <a class="infoLink" href="https://github.com/adrianmehran" target="_blank" rel="noreferrer">
-                      GitHub
-                    </a>
-                  </li>
-                </ul>
-
-                <div class="profileCard__links">
-                  <a class="chip" href="https://adrianmehran.github.io/DropByDrop/" target="_blank" rel="noreferrer">
-                    <span data-i18n="profile.dropByDrop">DropByDrop project</span>
-                  </a>
-                  <a class="chip" href="https://www.youtube.com/watch?v=IgIJ4zUXR5Q" target="_blank" rel="noreferrer">
-                    <span data-i18n="profile.ted">TED-Ed talk</span>
-                  </a>
-                </div>
-              </div>
+          <figure class="hero__visual">
+            <div class="hero__portrait">
+            <img
+              src="img/parliament-portrait.webp?v=2"
+              srcset="img/parliament-portrait-560.webp 560w, img/parliament-portrait-800.webp 800w, img/parliament-portrait-960.webp 960w, img/parliament-portrait.webp?v=2 1931w"
+              sizes="(width &lt; 40rem) calc(140vw - max(3.5rem, 12.46vw)), (max-width: 56rem) 103vw, 100vw"
+              alt="Adrian Mehran speaking at the European Parliament in Strasbourg"
+              data-i18n-attr="alt:hero.photoAlt"
+              width="1931"
+              height="1509"
+              fetchpriority="high"
+            />
+            <svg id="portrait-reveal" class="portrait-reveal" viewBox="0 0 1931 1509" aria-hidden="true">
+              <defs>
+                <clipPath id="portrait-scalp">
+                  <path d="M704 239C700 165 751 102 826 68C904 34 1002 40 1087 68C1176 98 1232 166 1235 245C1244 315 1201 378 1148 401C1113 420 1042 427 1003 417C979 411 979 398 958 392C887 380 883 346 863 336C842 327 813 337 791 333C743 324 709 289 704 239Z" />
+                </clipPath>
+                <g id="portrait-liquid" fill="white">
+                  <path data-liquid-tail />
+                  <ellipse data-liquid-lens />
+                </g>
+                <mask id="portrait-liquid-mask" x="620" y="12" width="680" height="468" maskUnits="userSpaceOnUse" style="mask-type: alpha">
+                  <use href="#portrait-liquid" />
+                </mask>
+                <filter id="portrait-glass-edge" x="620" y="12" width="680" height="468" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feMorphology in="SourceAlpha" operator="erode" radius="1.8" result="inside" />
+                  <feComposite in="SourceAlpha" in2="inside" operator="out" result="rim" />
+                  <feFlood flood-color="#dcecf4" flood-opacity=".67" />
+                  <feComposite in2="rim" operator="in" />
+                </filter>
+                <linearGradient id="portrait-glass-light" x1="0" y1="0" x2="0.8" y2="1">
+                  <stop stop-color="#f8fcff" stop-opacity=".16" />
+                  <stop offset=".42" stop-color="#adcce3" stop-opacity="0" />
+                  <stop offset="1" stop-color="#142739" stop-opacity=".19" />
+                </linearGradient>
+                <image id="brain-atlas" x="713" y="58" width="506" height="354" preserveAspectRatio="none" href="img/brain-atlas.webp" data-brain-art />
+                <g id="portrait-brain-plate">
+                  <rect x="650" y="20" width="640" height="420" fill="#192b3e" opacity=".53" />
+                  <use href="#brain-atlas" opacity=".89" />
+                  <rect x="650" y="20" width="640" height="420" fill="url(#portrait-glass-light)" />
+                </g>
+              </defs>
+              <g clip-path="url(#portrait-scalp)">
+                <use href="#portrait-brain-plate" mask="url(#portrait-liquid-mask)" />
+                <use href="#portrait-liquid" filter="url(#portrait-glass-edge)" />
+              </g>
+            </svg>
+            <svg class="hero__brain-dive" viewBox="0 0 1931 1509" aria-hidden="true">
+              <use href="#brain-atlas" />
+            </svg>
+            <button type="button" class="portrait-reveal__touch" aria-pressed="false"
+              aria-describedby="portrait-reveal-description" aria-label="Reveal brain"
+              data-i18n-attr="aria-label:hero.explorePortrait" hidden></button>
             </div>
-          </aside>
+          </figure>
+          <span class="sr-only" id="portrait-reveal-description" data-i18n="hero.revealDescription">Shows a 3D anatomical rendering over the portrait.</span>
         </div>
+      </section>
+      </div>
 
-        <div class="hero__scroll">
-          <a href="#education" class="scrollBtn" data-i18n="hero.continue">Continue reading ↓</a>
+      <section id="profile" class="profile-index" aria-labelledby="profile-title">
+        <div class="wrap">
+          <h2 id="profile-title" class="reveal" data-i18n="profile.title">Explore my profile</h2>
+          <div class="profile-index__grid reveal">
+            <a class="profile-tile" href="#research">
+              <span class="profile-tile__title" data-i18n="nav.research">Research</span>
+              <span class="profile-tile__detail" data-i18n="profile.research">Medical AI, ethics and surgical technology</span>
+              <span class="profile-tile__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="profile-tile" href="#experience">
+              <span class="profile-tile__title" data-i18n="nav.experience">Experience</span>
+              <span class="profile-tile__detail" data-i18n="profile.experience">Clinical observation and independent initiatives</span>
+              <span class="profile-tile__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="profile-tile" href="#education">
+              <span class="profile-tile__title" data-i18n="nav.education">Education</span>
+              <span class="profile-tile__detail" data-i18n="profile.education">IB Diploma, IGCSE results and academic standing</span>
+              <span class="profile-tile__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="profile-tile" href="#leadership">
+              <span class="profile-tile__title" data-i18n="nav.leadership">Leadership</span>
+              <span class="profile-tile__detail" data-i18n="profile.leadership">Policy, Model UN and public speaking</span>
+              <span class="profile-tile__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="profile-tile" href="#honors">
+              <span class="profile-tile__title" data-i18n="nav.honors">Honors</span>
+              <span class="profile-tile__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="profile-tile" href="#skills">
+              <span class="profile-tile__title" data-i18n="nav.skills">Skills</span>
+              <span class="profile-tile__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="profile-tile" href="#contact">
+              <span class="profile-tile__title" data-i18n="nav.contact">Contact</span>
+              <span class="profile-tile__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        <dl class="profile-facts reveal">
+          <div>
+            <dt data-i18n="hero.meta.academicLabel">Academic standing</dt>
+            <dd data-i18n="hero.meta.academicValue">1st of 59 · GPA 7.00/7.00 · SAT 1530/1600 (99th percentile)</dd>
+          </div>
+          <div>
+            <dt data-i18n="hero.meta.interestsLabel">Research interests</dt>
+            <dd data-i18n="hero.meta.interests">Neuroscience, AI in medicine, surgical innovation, bioethics, and global health</dd>
+          </div>
+          <div>
+            <dt data-i18n="hero.meta.languagesLabel">Languages</dt>
+            <dd data-i18n="hero.meta.languages">English, French, Persian, Spanish</dd>
+          </div>
+        </dl>
         </div>
       </section>
 
@@ -249,46 +265,35 @@
         <div class="wrap">
           <div class="sectionHeader reveal">
             <h2 data-i18n="education.title">Education</h2>
-            <p data-i18n="education.subtitle">Academic trajectory, results, and leadership roles.</p>
+            <p data-i18n="education.subtitle">Current studies and exam results at the International School of Nice.</p>
           </div>
 
           <div class="grid2">
             <article class="card reveal">
               <div class="card__top">
-                <h3 data-i18n="education.igcse.title">IGCSE Programme (Cambridge & Pearson Edexcel)</h3>
-                <p class="muted" data-i18n="education.igcse.meta">Grade 9-10 · 2024-2026</p>
+                <h3 data-i18n="education.ib.title">IB Diploma Programme + American High School Diploma</h3>
+                <p class="muted" data-i18n="education.ib.meta">International School of Nice · 2026–present</p>
               </div>
-              <ul class="list">
-                <li data-i18n="education.igcse.item1"><strong>Academic standing:</strong> Ranked 1st in cohort throughout middle & high school.</li>
-                <li>
-                  <span data-i18n="education.igcse.item2">
-                  <strong>Official Results:</strong> A* in Math Extended, Science Double award,
-                  English First Language, French First Language, Spanish Foreign Language,
-                  World Literature, Global Perspectives, History, and A in Computer Science.
-                  </span>
-                </li>
-                <li data-i18n="education.igcse.item3"><strong>Leadership:</strong> Class Representative (Grades 9 & 10).</li>
-                <li data-i18n="education.igcse.item4"><strong>Acceleration:</strong> Advanced directly from Grade 4 to Grade 6.</li>
-              </ul>
+              <p class="body" data-i18n="education.ib.body">Ranked 1st in a cohort of 59, with a GPA of 7.00/7.00 and an SAT score of 1530/1600 (99th percentile).</p>
+
+              <div class="callout">
+                <div class="callout__title" data-i18n="education.ib.subjectsTitle">Subject Choices</div>
+                <p class="callout__text" data-i18n="education.ib.subjects"><strong>HL:</strong> Biology, Chemistry, Mathematics: Analysis and Approaches, and Global Politics.<br><strong>SL:</strong> English A and French A (Language and Literature).</p>
+              </div>
             </article>
 
             <article class="card reveal">
               <div class="card__top">
-                <h3 data-i18n="education.ib.title">IB Diploma Programme + American High School Diploma</h3>
-                <p class="muted" data-i18n="education.ib.meta">Grade 11-12 · 2026-current</p>
+                <h3 data-i18n="education.igcse.title">IGCSE Programme (Cambridge & Pearson Edexcel)</h3>
+                <p class="muted" data-i18n="education.igcse.meta">Grades 9–10 · 2024–2026</p>
               </div>
-              <p class="body" data-i18n="education.ib.body">
-                Focusing on building depth in quantitative reasoning and research writing while
-                sustaining extracurricular leadership and academic projects.
-              </p>
-
-              <div class="callout">
-                <div class="callout__title" data-i18n="education.ib.subjectsTitle">Subject Choices</div>
-                <p class="callout__text" data-i18n="education.ib.subjects">
-                  Biology HL, Chemistry HL, Mathematics Analysis and Approaches HL, Global Politics HL,
-                  English A: Language and Literature SL, French A: Language and Literature SL
-                </p>
-              </div>
+              <ul class="list">
+                <li>
+                  <span data-i18n="education.igcse.item2"><strong>Results: 9 A* grades and 1 A.</strong> A* in Mathematics (Extended), Double Award Science, English and French (First Language), Spanish (Foreign Language), World Literature, Global Perspectives, and History. A in Computer Science.</span>
+                </li>
+                <li data-i18n="education.igcse.standing">Ranked first in the year group throughout middle and high school.</li>
+                <li data-i18n="education.igcse.item4"><strong>Acceleration:</strong> Advanced directly from Grade 4 to Grade 6.</li>
+              </ul>
             </article>
           </div>
         </div>
@@ -302,28 +307,32 @@
             <p data-i18n="research.subtitle">Selected work at the intersection of healthcare, ethics, and technology.</p>
           </div>
 
-          <div class="grid3">
+          <div class="grid2">
+            <article class="card reveal">
+              <div class="pill" data-i18n="research.ib.pill">IB research · In progress</div>
+              <h3 data-i18n="research.ib.title">IB Biology Extended Essay</h3>
+              <p class="muted" data-i18n="research.ib.meta">International School of Nice</p>
+              <p class="body" data-i18n="research.ib.body">Investigating how caffeine concentration affects acetylcholinesterase activity by estimating initial reaction rates from changes in absorbance.</p>
+            </article>
+
             <article class="card card--hover reveal">
-              <div class="pill" data-i18n="research.ai.pill">Independent Research · 2025</div>
+              <div class="pill" data-i18n="research.ai.pill">Research · 2025</div>
               <h3 data-i18n="research.ai.title">AI in Medical Diagnosis</h3>
               <p class="muted" data-i18n="research.ai.meta">IGCSE Global Perspectives · Nice, France</p>
               <ul class="list list--tight">
-                <li data-i18n="research.ai.item1">Authored a report on AI’s role in medical treatment & diagnosis.</li>
-                <li data-i18n="research.ai.item2">Achieved a perfect score (A*) for research and team-project components.</li>
-                <li data-i18n="research.ai.item3">Recognized for “forensic precision” and sophisticated analysis.</li>
+                <li data-i18n="research.ai.item1">Analyzed the use of AI in medical diagnosis and treatment for an IGCSE Global Perspectives research report.</li>
+                <li data-i18n="research.ai.item2">Earned full marks on both the individual research and the team project.</li>
+                <li data-i18n="research.ai.recognition">The work was recognized for its “forensic precision” and depth of analysis.</li>
               </ul>
             </article>
 
             <article class="card card--hover reveal">
               <div class="pill" data-i18n="research.essay.pill">John Locke Institute · 2025</div>
-              <h3 data-i18n="research.essay.title">Junior Essay Prize</h3>
+              <h3 data-i18n="research.essay.title">Junior Essay Prize Entry</h3>
               <p class="muted">Oxford / Remote</p>
-              <p class="body" data-i18n="research.essay.body">
-                Wrote <em>“Rethinking Fair Share in a Shared World”</em>, applying ethical theory
-                to global policy analysis.
-              </p>
+              <p class="body" data-i18n="research.essay.body">Wrote <em>“Rethinking Fair Share in a Shared World”</em>, applying ethical theory to global policy analysis.</p>
               <a class="textLink" href="assets/Adrian_Mehran_John_Locke_Essay_2025.pdf" target="_blank" rel="noreferrer">
-                <span data-i18n="research.essay.link">Read essay</span> <span aria-hidden="true">→</span>
+                <span data-i18n="research.essay.link">Read essay</span> <span aria-hidden="true">↗</span>
               </a>
             </article>
 
@@ -331,12 +340,9 @@
               <div class="pill" data-i18n="research.ted.pill">TED-Ed · 2021</div>
               <h3 data-i18n="research.ted.title">Robotic Surgery Presentation</h3>
               <p class="muted" data-i18n="research.ted.meta">Presenter and Speaker · Global</p>
-              <p class="body" data-i18n="research.ted.body">
-                Researched and delivered a TED-Ed talk on the future of medicine and robotic
-                surgery.
-              </p>
+              <p class="body" data-i18n="research.ted.body">Researched and delivered a TED-Ed talk on the future of medicine and robotic surgery.</p>
               <a class="textLink" href="https://www.youtube.com/watch?v=IgIJ4zUXR5Q" target="_blank" rel="noreferrer">
-                <span data-i18n="research.ted.link">Watch video</span> <span aria-hidden="true">→</span>
+                <span data-i18n="research.ted.link">Watch video</span> <span aria-hidden="true">↗</span>
               </a>
             </article>
           </div>
@@ -353,35 +359,45 @@
 
           <div class="timeline">
             <article class="tItem reveal">
-              <div class="tItem__time">2025</div>
+              <div class="tItem__time" data-i18n="leadership.mun.period">2025–present</div>
               <div class="tItem__content">
-                <h3 data-i18n="leadership.conference.title">Globeducate Leadership Conference — Presenter and Speaker</h3>
-                <p class="muted" data-i18n="leadership.conference.meta">Madrid, Spain</p>
-                <p class="body" data-i18n="leadership.conference.body">
-                  Selected as 1 of 4 students out of 42,000 globally to present on leadership and innovation.
-                </p>
-              </div>
-            </article>
-
-            <article class="tItem reveal">
-              <div class="tItem__time">2025—2026</div>
-              <div class="tItem__content">
-                <h3 data-i18n="leadership.mun.title">Globeducate Model United Nations — Head Chair (Security Council)</h3>
-                <p class="muted" data-i18n="leadership.mun.meta">Nice, France</p>
+                <h3 data-i18n="leadership.mun.title">Globeducate Model United Nations</h3>
+                <p class="muted" data-i18n="leadership.mun.meta">Geneva, Nice and Valencia</p>
                 <ul class="list list--tight">
-                  <li data-i18n="leadership.mun.item1">Awarded “Best Delegate” in the Security Council at GlobeducateMUN 2025.</li>
-                  <li data-i18n="leadership.mun.item2">Served as Head Chair of the Security Council at GlobeducateMUN 2026.</li>
+                  <li data-i18n="leadership.mun.current"><strong>Secretary-General · Geneva, March 2027.</strong> Leading preparations for approximately 150 delegates across five committees covering security, health, education, and human rights.</li>
+                  <li data-i18n="leadership.mun.item1"><strong>Security Council Head Chair · Nice, 2026.</strong> Set the agenda, prepared co-chairs, and moderated debate.</li>
+                  <li data-i18n="leadership.mun.item2"><strong>Best Delegate, Security Council · Valencia, 2025.</strong> Represented the United States and negotiated passage of two resolutions, on Kosovo and the Russia–Ukraine war.</li>
                 </ul>
               </div>
             </article>
 
             <article class="tItem reveal">
+              <div class="tItem__time" data-i18n="leadership.head.period">2026–present</div>
+              <div class="tItem__content">
+                <h3 data-i18n="leadership.head.title">Head Student</h3>
+                <p class="muted" data-i18n="leadership.head.meta">International School of Nice · Nice, France</p>
+                <p class="body" data-i18n="leadership.head.body">Represented ISN at the Globeducate Student Leadership Summit in Rome, among 41 student leaders from 18 schools. Previously served as class representative in Grades 9 and 10.</p>
+                <a class="textLink" href="https://www.isn-nice.com/news-and-events/news/news-details/~board/posts/post/representing-isn-at-the-globeducate-student-leadership-summit-in-rome" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="leadership.head.link">Read the ISN article</span> <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="tItem reveal">
               <div class="tItem__time">2025—2026</div>
               <div class="tItem__content">
-                <h3 data-i18n="leadership.epp.title">European Pupil’s Parliament — Chairperson of the EPP (European People's Party)</h3>
+                <h3 data-i18n="leadership.epp.title">European Pupils’ Parliament — European People’s Party Chair</h3>
                 <p class="muted" data-i18n="leadership.epp.meta">European Parliament, Strasbourg, France</p>
-                <p class="body" data-i18n="leadership.epp.body">Served as Chairperson of the EPP in the ENG/FRA Committee, leading party coordination, directing
-                  legislative amendment work, chairing meetings, and shaping cross-party negotiation strategy.</p>
+                <p class="body" data-i18n="leadership.epp.body">Chaired the simulation’s largest political group, representing 100 students. Coordinated amendments in the English–French committee and negotiated with other parties on water resilience and climate preparedness. Delivered three speeches and secured passage of every amendment proposed by the group.</p>
+              </div>
+            </article>
+
+            <article class="tItem reveal">
+              <div class="tItem__time">2025</div>
+              <div class="tItem__content">
+                <h3 data-i18n="leadership.conference.title">Globeducate NextGen School Leadership Conference — Student Speaker</h3>
+                <p class="muted" data-i18n="leadership.conference.meta">Madrid, Spain</p>
+                <p class="body" data-i18n="leadership.conference.body">Selected as one of four speakers from a network of 42,000 students. Spoke on inclusive leadership to more than 100 senior school leaders from 11 countries.</p>
               </div>
             </article>
           </div>
@@ -392,58 +408,64 @@
       <section id="experience" class="section section--tint">
         <div class="wrap">
           <div class="sectionHeader reveal">
-            <h2 data-i18n="experience.title">Experience & Volunteering</h2>
-            <p data-i18n="experience.subtitle">Clinical exposure, building initiatives, and coaching.</p>
+            <h2 data-i18n="experience.title">Clinical Experience & Community Engagement</h2>
+            <p data-i18n="experience.subtitle">Clinical observation in Monaco and Nice, followed by community projects and coaching.</p>
           </div>
 
           <div class="grid2">
             <article class="card reveal">
               <div class="card__top">
-                <h3 data-i18n="experience.monaco.title">Cardiothoracic Center of Monaco — Clinical Observation Intern</h3>
+                <h3 data-i18n="experience.monaco.title">Centre Cardio-Thoracique de Monaco — Cardiothoracic Surgery and Cardiology Intern</h3>
                 <p class="muted" data-i18n="experience.monaco.meta">Monte-Carlo, Monaco · 2026</p>
               </div>
               <ul class="list">
-                <li data-i18n="experience.monaco.item1">Completed a two-week clinical observation internship at the Cardiothoracic Center of Monaco.</li>
-                <li data-i18n="experience.monaco.item2">Observed cardiac diagnostic investigations, including MRI, CT scanning, and rhythmology.</li>
-                <li data-i18n="experience.monaco.item3">Followed cardiac and vascular surgery in the operating theatre, alongside minimally invasive catheter-based procedures in interventional cardiology.</li>
+                <li data-i18n="experience.monaco.item1">Shadowed 7+ cardiac operations and 6+ other interventions over two weeks, including coronary bypass, valve replacements, angioplasty, stenting, and pacemaker procedures.</li>
+                <li data-i18n="experience.monaco.item2">Observed vascular surgery and minimally invasive catheter procedures in the operating theatre and interventional cardiology unit. Followed cardiac MRI and CT examinations and heart rhythm assessments.</li>
               </ul>
             </article>
 
             <article class="card reveal">
               <div class="card__top">
-                <h3 data-i18n="experience.hospital.title">St. George Hospital — Clinical Observation Intern</h3>
+                <h3 data-i18n="experience.hospital.title">Polyclinique Saint George — Plastic and Reconstructive Surgery Intern</h3>
                 <p class="muted" data-i18n="experience.hospital.meta">Nice, France · 2025</p>
               </div>
               <ul class="list">
-                <li data-i18n="experience.hospital.item1">Completed a one-week observational internship at a plastic surgeon’s practice.</li>
-                <li data-i18n="experience.hospital.item2">Observed procedures within the operating block to gain early clinical exposure.</li>
+                <li data-i18n="experience.hospital.item1">Spent one week shadowing consultations on burn and trauma scarring and breast augmentation.</li>
+                <li data-i18n="experience.hospital.item2">Observed eyelid surgery, skin grafting, and reconstructive procedures.</li>
               </ul>
             </article>
 
+          </div>
+
+          <div class="subSection reveal">
+            <h3 data-i18n="experience.community">Community Engagement</h3>
+          </div>
+          <div class="grid2">
             <article class="card reveal">
               <div class="card__top">
-                <h3 data-i18n="experience.water.title">DropByDrop Water Initiative — Founder & Project Lead</h3>
-                <p class="muted" data-i18n="experience.water.meta">Nice, France · 2025-2026</p>
+                <h3 data-i18n="experience.water.title">DropByDrop Water Conservation Campaign — Founder and Project Lead</h3>
+                <p class="muted" data-i18n="experience.water.meta">Nice, France · 2025–2026</p>
               </div>
               <ul class="list">
-                <li data-i18n="experience.water.item1">Led an interdisciplinary project on water scarcity.</li>
-                <li data-i18n="experience.water.item2"><strong>Raised 351€</strong> for TeamWater, funding clean water access for 351 individuals.</li>
-                <li data-i18n="experience.water.item3">Designed and coded a public awareness website (HTML/CSS).</li>
+                <li data-i18n="experience.water.item1">Led an interdisciplinary school campaign on water scarcity that reached an estimated 650+ people.</li>
+                <li data-i18n="experience.water.item2">Raised <strong>€351 for TeamWater</strong>, funding a full year of clean water access for 351 people.</li>
+                <li data-i18n="experience.water.item3">Built the campaign website, coordinated an awareness stand, and analyzed 96 survey responses on water-use habits.</li>
               </ul>
               <a class="textLink" href="https://adrianmehran.github.io/DropByDrop/" target="_blank" rel="noreferrer">
-                <span data-i18n="experience.water.link">Visit project</span> <span aria-hidden="true">→</span>
+                <span data-i18n="experience.water.link">Visit project</span> <span aria-hidden="true">↗</span>
               </a>
             </article>
 
             <article class="card reveal">
               <div class="card__top">
-                <h3 data-i18n="experience.tennis.title">Tennis Instruction — Volunteer Tennis Coach</h3>
-                <p class="muted" data-i18n="experience.tennis.meta">Nice Lawn Tennis Club, France · 2025</p>
+                <h3 data-i18n="experience.tennis.title">Volunteer Assistant Tennis Coach</h3>
+                <p class="muted" data-i18n="experience.tennis.meta">Nice Lawn Tennis Club · 2025–2026</p>
               </div>
-              <p class="body" data-i18n="experience.tennis.body">
-                Taught tennis to children for a full year, focusing on skill development,
-                confidence, and fitness.
-              </p>
+              <ul class="list">
+                <li data-i18n="experience.tennis.body">Planned and led weekly tennis lessons for eight children aged 3–5 over two years.</li>
+                <li data-i18n="experience.tennis.skills">Introduced the basics of footwork and balance, helping the children learn how to move into position before swinging the racket.</li>
+                <li data-i18n="experience.tennis.focus">Adapted racket exercises to the age of the group, giving young players time to build coordination and confidence on court.</li>
+              </ul>
             </article>
           </div>
         </div>
@@ -454,52 +476,90 @@
         <div class="wrap">
           <div class="sectionHeader reveal">
             <h2 data-i18n="honors.title">Honors & Distinctions</h2>
-            <p data-i18n="honors.subtitle">Competitive results and recognitions.</p>
+          </div>
+
+          <div class="grid2 honorsHighlights">
+            <article class="card reveal">
+              <h3 data-i18n="honors.ai.title">AI VISIONS International AI Competition</h3>
+              <p class="muted" data-i18n="honors.ai.meta"><strong>First Prize</strong> · 2026 · Ages 13–16 · 143 entries from 8 countries</p>
+              <p class="body" data-i18n="honors.ai.body">Created <em>The Museum of Small Reasons</em>, a photorealistic image and written reflection on how everyday moments support youth mental health. Exhibited online and in Velika Gorica, Croatia.</p>
+              <button type="button" class="textLink" data-exhibit-open aria-haspopup="dialog" aria-controls="exhibition" hidden>
+                <span data-i18n="honors.ai.link">View exhibition</span> <span aria-hidden="true">↗</span>
+              </button>
+            </article>
+            <article class="card reveal">
+              <h3 data-i18n="honors.academic.title">Outstanding Academic Achievement Award</h3>
+              <p class="muted" data-i18n="honors.academic.meta">International School of Nice</p>
+              <ul class="gradeAwards">
+                <li data-i18n="honors.academic.grade11"><strong>Grade 11</strong> Awarded for the highest IGCSE results in the year group.</li>
+                <li data-i18n="honors.academic.grade10"><strong>Grade 10</strong> Earned the award in every subject for outstanding performance.</li>
+                <li data-i18n="honors.academic.grade9"><strong>Grade 9</strong> Recognized for academic excellence in nine subjects.</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <h3 data-i18n="honors.dofe.title">The Duke of Edinburgh’s International Award</h3>
+              <ul class="gradeAwards awardLevels">
+                <li data-i18n="honors.dofe.silver"><strong>2026</strong> Silver Award</li>
+                <li data-i18n="honors.dofe.bronze"><strong>2025</strong> Bronze Award</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <h3 data-i18n="honors.delegate.title">Best Delegate</h3>
+              <p class="muted" data-i18n="honors.delegate.meta">Globeducate Model United Nations · Valencia, 2025</p>
+              <p class="body" data-i18n="honors.delegate.body">Represented the United States in the Security Council. Negotiated the adoption of two resolutions, one on Kosovo and the other on the Russia–Ukraine war.</p>
+            </article>
           </div>
 
           <div class="grid3">
             <article class="statCard reveal">
-              <div class="statCard__value" data-i18n="honors.bronze.value">Bronze</div>
-              <div class="statCard__label" data-i18n="honors.bronze.label">Duke of Edinburgh’s International Award (2025)</div>
-            </article>
-            <article class="statCard reveal">
-              <div class="statCard__value" data-i18n="honors.silver.value">Silver</div>
-              <div class="statCard__label" data-i18n="honors.silver.label">Duke of Edinburgh’s International Award (2026)</div>
-            </article>
-            <article class="statCard reveal">
-              <div class="statCard__value" data-i18n="honors.delegate.value">Best Delegate</div>
-              <div class="statCard__label" data-i18n="honors.delegate.label">GlobeducateMUN <br> Security Council (2025)</div>
-            </article>
-            <article class="statCard reveal">
-              <div class="statCard__value" data-i18n="honors.caribou.value">Top 5%</div>
+              <div class="statCard__value" data-i18n="honors.caribou.value">Global top 5%</div>
               <div class="statCard__label" data-i18n="honors.caribou.label">Caribou Math Competition (2020)</div>
             </article>
             <article class="statCard reveal">
-              <div class="statCard__value" data-i18n="honors.kangaroo.value">Honor</div>
+              <div class="statCard__value" data-i18n="honors.kangaroo.value">Certificate of Honor</div>
               <div class="statCard__label" data-i18n="honors.kangaroo.label">International Math Kangaroo (2020)</div>
             </article>
             <article class="statCard reveal">
               <div class="statCard__value" data-i18n="honors.tsl.value">Winner</div>
-              <div class="statCard__label" data-i18n="honors.tsl.label">TSL Essay Competition</div>
+              <div class="statCard__label" data-i18n="honors.tsl.label">TSL International Schools Essay Competition</div>
             </article>
           </div>
 
-          <div class="subSection reveal">
-            <h3 data-i18n="honors.athletics.title">Athletics</h3>
-            <div class="chips">
-              <span class="chip chip--solid" data-i18n="honors.athletics.item1">Tennis U16 Dept. Championships (Div 1) — Runner-up (2026)</span>
-              <span class="chip chip--solid" data-i18n="honors.athletics.item2">Tennis U14 Dept. Championships (Div 1) — Champion (2025)</span>
-              <span class="chip chip--solid" data-i18n="honors.athletics.item3">FFT Competitive Tennis — 90+ singles matches/year (2021—2026)</span>
-              <span class="chip chip--solid" data-i18n="honors.athletics.item4">National Karate Championship (U10) — Runner-up (Kumite)</span>
+          <div class="grid2 pursuits">
+            <div class="reveal">
+              <h3 data-i18n="honors.athletics.title">Athletics</h3>
+              <dl>
+                <div>
+                  <dt data-i18n="honors.athletics.team">Departmental tennis championships</dt>
+                  <dd data-i18n="honors.athletics.result1"><strong>2026 · U16</strong> Division 1 team captain and runner-up.</dd>
+                  <dd data-i18n="honors.athletics.result2"><strong>2025 · U14</strong> Captained the Division 1 team to the title.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="honors.athletics.singles">Singles tennis</dt>
+                  <dd data-i18n="honors.athletics.matches">Played 90+ singles matches per year in French Tennis Federation (FFT) competitions in Grades 9 and 10.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="honors.athletics.karate">Karate</dt>
+                  <dd data-i18n="honors.athletics.kumite">National U10 runner-up in kumite.</dd>
+                </div>
+              </dl>
             </div>
-          </div>
-
-          <div class="subSection reveal">
-            <h3 data-i18n="honors.personal.title">Personal Development</h3>
-            <div class="chips">
-              <span class="chip" data-i18n="honors.personal.item1">Violin · 8 years · 3 performance diplomas</span>
-              <span class="chip" data-i18n="honors.personal.item2">Chess · 1700 ELO (Lichess)</span>
-              <span class="chip" data-i18n="honors.personal.item3">Languages · English, French, Persian; Spanish (semi-fluent)</span>
+            <div class="reveal">
+              <h3 data-i18n="honors.personal.title">Personal Development</h3>
+              <dl>
+                <div>
+                  <dt data-i18n="honors.personal.music">Classical violin</dt>
+                  <dd data-i18n="honors.personal.diplomas">Eight years of study and three performance diplomas.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="honors.personal.chess">Chess</dt>
+                  <dd data-i18n="honors.personal.rating">Rated 1700 on Lichess.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="honors.personal.languages">Languages</dt>
+                  <dd data-i18n="honors.personal.fluency">Fluent in English, French and Persian. Semi-fluent in Spanish.</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </div>
@@ -510,107 +570,150 @@
         <div class="wrap">
           <div class="sectionHeader reveal">
             <h2 data-i18n="skills.title">Skills</h2>
-            <p data-i18n="skills.subtitle">A practical toolkit for research and building.</p>
           </div>
 
-          <div class="grid2">
-            <article class="card reveal">
-              <h3 data-i18n="skills.research.title">Research</h3>
-              <div class="chips">
-                <span class="chip" data-i18n="skills.research.item1">Literature synthesis</span>
-                <span class="chip" data-i18n="skills.research.item2">Qualitative analysis</span>
-                <span class="chip" data-i18n="skills.research.item3">Data interpretation</span>
-                <span class="chip" data-i18n="skills.research.item4">Scientific writing</span>
+          <div class="skillRows">
+            <article class="skillRow reveal" data-direction="left">
+              <h3 id="skills-research" data-i18n="skills.research.title">Research</h3>
+              <div class="skillWindow" role="group" aria-labelledby="skills-research">
+                <div class="skillTrack">
+                  <ul>
+                    <li data-i18n="skills.research.item1">Literature synthesis</li>
+                    <li data-i18n="skills.research.item2">Qualitative analysis</li>
+                    <li data-i18n="skills.research.item3">Data interpretation</li>
+                    <li data-i18n="skills.research.item4">Scientific writing</li>
+                  </ul>
+                </div>
               </div>
+              <button type="button" class="skillControl" aria-labelledby="control-research skills-research" hidden>
+                <span class="sr-only" id="control-research" data-i18n="skills.pause">Pause</span>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                  <path class="pause" d="M4.5 3h3v12h-3zm6 0h3v12h-3z"/>
+                  <path class="play" d="M5 2l11 7-11 7z"/>
+                </svg>
+              </button>
             </article>
-            <article class="card reveal">
-              <h3 data-i18n="skills.technical.title">Technical</h3>
-              <div class="chips">
-                <span class="chip">Python</span>
-                <span class="chip">HTML/CSS</span>
-                <span class="chip" data-i18n="skills.technical.item3">Public-facing web builds</span>
+            <article class="skillRow reveal" data-direction="right">
+              <h3 id="skills-technical" data-i18n="skills.technical.title">Technical</h3>
+              <div class="skillWindow" role="group" aria-labelledby="skills-technical">
+                <div class="skillTrack">
+                  <ul>
+                    <li>Python</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li data-i18n="skills.technical.item3">Data analysis</li>
+                    <li data-i18n="skills.technical.web">Website development</li>
+                  </ul>
+                </div>
               </div>
+              <button type="button" class="skillControl" aria-labelledby="control-technical skills-technical" hidden>
+                <span class="sr-only" id="control-technical" data-i18n="skills.pause">Pause</span>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                  <path class="pause" d="M4.5 3h3v12h-3zm6 0h3v12h-3z"/>
+                  <path class="play" d="M5 2l11 7-11 7z"/>
+                </svg>
+              </button>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- CONTACT -->
-      <section id="contact" class="section contactSection">
+      <section id="contact" class="section contactSection" aria-labelledby="contact-title">
         <div class="wrap">
           <div class="sectionHeader reveal">
-            <h2 data-i18n="contact.title">Contact</h2>
-            <p data-i18n="contact.subtitle">Open to research opportunities, conferences, collaborations, and student-led initiatives.</p>
+            <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
           </div>
-
-          <div class="contactGrid">
-            <article class="card contactCard contactCard--primary reveal">
-              <span class="pill" data-i18n="contact.pill">Let’s connect</span>
-              <h3 data-i18n="contact.cardTitle">Available for thoughtful conversations and meaningful opportunities.</h3>
-              <p class="body contactLead" data-i18n="contact.body">
-                I am especially interested in discussions around medicine, research, leadership,
-                and student innovation. Email is the best way to reach me for academic, speaking,
-                or collaboration enquiries.
-              </p>
-
+          <article class="card contactCard reveal">
+            <div class="contactIdentity">
+              <img src="img/contact-portrait.webp" width="512" height="512" loading="lazy" alt="">
+              <div>
+                <h3>Adrian Mehran</h3>
+                <p class="muted">International School of Nice · Nice, France</p>
+              </div>
+            </div>
+            <div class="contactDetails">
+              <a class="textLink" href="mailto:adrian.mehran11@gmail.com">adrian.mehran11@gmail.com <span aria-hidden="true">↗</span></a>
               <div class="contactActions">
-                <a class="btn btn--primary" href="mailto:adrian.mehran11@gmail.com" data-i18n="contact.emailButton">Email Adrian</a>
-                <button class="btn btn--ghost" type="button" data-copy="adrian.mehran11@gmail.com">
+                <a class="btn btn--primary" href="mailto:adrian.mehran11@gmail.com" data-i18n="contact.send">Send email</a>
+                <button class="btn btn--ghost" type="button" data-copy="adrian.mehran11@gmail.com" hidden>
                   <span data-i18n="contact.copyButton">Copy email</span>
                 </button>
               </div>
-
-              <div class="contactEmailRow" aria-label="Email address" data-i18n-attr="aria-label:contact.emailAddress">
-                <span class="contactEmailLabel" data-i18n="contact.emailLabel">Email</span>
-                <a class="contactEmailValue" href="mailto:adrian.mehran11@gmail.com">
-                  adrian.mehran11@gmail.com
-                </a>
-              </div>
-
-              <p class="contactNote" data-i18n="contact.note">Best for academic, research, and speaking enquiries.</p>
-              <p class="contactToast" id="copyToast" role="status" aria-live="polite"></p>
-            </article>
-
-            <article class="card contactCard reveal">
-              <h3 data-i18n="contact.profileTitle">Contact profile</h3>
-              <div class="contactFacts" aria-label="Contact profile details" data-i18n-attr="aria-label:contact.profileDetails">
-                <div class="contactFact">
-                  <span class="contactFact__label" data-i18n="contact.basedLabel">Based in</span>
-                  <span class="contactFact__value" data-i18n="contact.basedValue">Nice, France</span>
-                </div>
-                <div class="contactFact">
-                  <span class="contactFact__label" data-i18n="contact.focusLabel">Focus areas</span>
-                  <span class="contactFact__value" data-i18n="contact.focusValue">Neuroscience · AI in Medicine · Leadership opportunities</span>
-                </div>
-                <div class="contactFact">
-                  <span class="contactFact__label" data-i18n="contact.languagesLabel">Languages</span>
-                  <span class="contactFact__value">EN · FR · FA · ES</span>
-                </div>
-                <div class="contactFact contactFact--channels">
-                  <span class="contactFact__label" data-i18n="contact.channelsLabel">Other channels</span>
-                
-                  <div class="contactChannels">
-                    <a class="contactChannel" href="https://github.com/adrianmehran" target="_blank" rel="noreferrer">
-                      <span class="contactChannel__icon contactChannel__icon--github" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                          <path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.92 3.19 9.1 7.62 10.58.56.1.76-.24.76-.54v-2c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.43-2.22 1.13-3-.12-.28-.49-1.41.1-2.94 0 0 .92-.29 3.02 1.15.88-.25 1.82-.37 2.75-.38.93 0 1.87.13 2.75.38 2.1-1.44 3.02-1.15 3.02-1.15.59 1.53.22 2.66.1 2.94.7.78 1.13 1.78 1.13 3 0 4.27-2.6 5.22-5.08 5.49.39.34.74 1.02.74 2.06v3.05c0 .3.2.65.77.54 4.43-1.48 7.62-5.66 7.62-10.58C23.25 5.48 18.27.5 12 .5Z"/>
-                        </svg>
-                      </span>
-                      <span class="contactChannel__text">GitHub</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <footer class="footer">
-            <p class="tiny muted">© <span id="year"></span> <span data-i18n="footer.rights">Adrian Mehran — All rights reserved</span></p>
-          </footer>
+              <p class="contactToast" id="copyToast" role="status"></p>
+            </div>
+          </article>
         </div>
       </section>
     </main>
 
-    <script src="script.js"></script>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="site-footer__main">
+          <a class="site-footer__name" href="#home">Adrian Mehran</a>
+          <nav class="site-footer__links" aria-label="Footer navigation" data-i18n-attr="aria-label:footer.nav">
+            <a href="#profile" data-i18n="nav.profile">Profile</a>
+            <a href="#education" data-i18n="nav.education">Education</a>
+            <a href="#research" data-i18n="nav.research">Research</a>
+            <a href="#leadership" data-i18n="nav.leadership">Leadership</a>
+            <a href="#experience" data-i18n="nav.experience">Experience</a>
+            <a href="#honors" data-i18n="nav.honors">Honors</a>
+            <a href="#skills" data-i18n="nav.skills">Skills</a>
+            <a href="#contact" data-i18n="nav.contact">Contact</a>
+          </nav>
+        </div>
+        <div class="site-footer__end">
+          <p data-i18n="footer.rights">All rights reserved.</p>
+          <div class="site-footer__channels">
+            <a class="textLink" href="mailto:adrian.mehran11@gmail.com"><span data-i18n="contact.email">Email</span> <span aria-hidden="true">↗</span></a>
+            <a class="textLink" href="https://github.com/adrianmehran" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="exhibition" aria-labelledby="art-title">
+      <div class="gallery">
+        <div class="gallery__bar">
+          <span>AI VISIONS · 2026</span>
+          <button type="button" class="gallery__close" data-i18n-attr="aria-label:exhibit.close" aria-label="Close exhibition" autofocus>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg>
+          </button>
+        </div>
+        <div class="gallery__layout">
+          <figure class="gallery__art">
+            <div class="gallery__frame">
+              <img width="1537" height="1023" loading="lazy" src="img/museum-of-small-reasons.png" data-i18n-attr="alt:exhibit.alt" alt="A student surrounded by pictures of everyday moments in a gallery.">
+              <div class="gallery__seal">
+                <strong data-i18n="exhibit.prize">1st Prize</strong>
+                <span>AI VISIONS</span>
+              </div>
+            </div>
+            <figcaption>
+              <h2 id="art-title" lang="en">The Museum of Small Reasons</h2>
+              Adrian Mehran · 2026
+            </figcaption>
+          </figure>
+          <div class="gallery__notes">
+            <div class="gallery__heading">
+              <h3 data-i18n="exhibit.reflection">Artist’s reflection</h3>
+              <button type="button" data-i18n="exhibit.skip" hidden>Show full text</button>
+            </div>
+            <div class="gallery__text">
+              <p data-i18n="exhibit.p1">I chose the idea of “The Museum of Small Reasons” because I think mental health is not always improved by one big solution. Sometimes what keeps a person going is a collection of small things: a kind sentence, a pet, a hobby, a memory, a meal with family, a friend who stays, or a quiet moment alone. I wanted to show mental well-being as something made from many small pieces. In the image, the museum is not filled with famous artworks, but with ordinary moments.</p>
+              <p data-i18n="exhibit.p2">This makes those moments feel important, almost sacred. I think that is true in real life too. Small moments can seem unimportant when they happen, but later they can become reasons to continue, to calm down, or to feel less alone. The student in the center represents someone who may be tired or under pressure, but who is surrounded by reminders of hope. The image does not show perfect happiness. It shows quiet strength.</p>
+              <p data-i18n="exhibit.p3">For me, inner peace is not pretending that everything is easy. It is remembering that there are still good things, even when life feels heavy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script defer src="script.js?v=10"></script>
+    <script type="module" src="exhibition.mjs?v=2"></script>
+    <script type="module" src="portrait-reveal.mjs?v=6"></script>
+    <script type="module" src="skills.mjs"></script>
+    <script type="module" src="hero-magnets.mjs"></script>
+    <script type="module" src="hero-sequence.mjs?v=4"></script>
   </body>
 </html>
