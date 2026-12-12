@@ -327,13 +327,13 @@ button:focus-visible {
   display: block;
 }
 
-.hero__line {
-  overflow: clip;
-  overflow-clip-margin: .04em;
+/* Only mask the name while it slides in or out. */
+.hero:is(.is-entering, .is-diving) .hero__line {
+  clip-path: inset(-.05em);
 }
 
 .hero__line > span {
-  transform: translate3d(0, var(--line-exit, 0), 0);
+  transform: translate3d(0, calc(.05em + var(--line-exit, 0%)), 0);
 }
 
 .hero__line:nth-child(2) > span {
@@ -634,7 +634,7 @@ button:focus-visible {
 .hero.is-entering .hero__actions { animation-delay: 340ms; }
 
 @keyframes hero-line {
-  from { transform: translate3d(0, 105%, 0); }
+  from { transform: translate3d(0, 115%, 0); }
 }
 
 @keyframes hero-photo {
@@ -1439,12 +1439,6 @@ section,
     .hero {
       min-height: calc(100dvh - var(--header-height));
       padding-block-start: calc(100dvh - 100svh);
-    }
-
-    /* Leave room for the tops of the capitals inside the animated mask. */
-    .hero__line {
-      overflow: visible;
-      clip-path: inset(-.05em 0 0);
     }
   }
 
