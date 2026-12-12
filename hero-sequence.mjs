@@ -120,7 +120,8 @@ window.addEventListener("resize", () => {
     });
   }
 }, { passive: true });
-new ResizeObserver(measure).observe(hero);
+// Defer layout changes until the navbar has finished measuring the page.
+new ResizeObserver(() => requestAnimationFrame(measure)).observe(hero);
 reduced.addEventListener("change", measure);
 
 const atlas = new Image();

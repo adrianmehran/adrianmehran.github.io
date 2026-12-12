@@ -1433,6 +1433,40 @@ section,
   }
 }
 
+/* Keep the opening layout against the bottom when Safari hides its controls. */
+@supports (-webkit-touch-callout: none) or (font: -apple-system-body) {
+  @media (any-pointer: coarse) {
+    .hero {
+      min-height: calc(100dvh - var(--header-height));
+      padding-block-start: calc(100dvh - 100svh);
+    }
+
+    /* Leave room for the tops of the capitals inside the animated mask. */
+    .hero__line {
+      overflow: visible;
+      clip-path: inset(-.05em 0 0);
+    }
+  }
+
+  @media (any-pointer: coarse) and (max-width: 56rem) {
+    .hero__grid { align-self: end; }
+  }
+
+  @media (any-pointer: coarse) and (min-width: 56.01rem) {
+    .hero__school {
+      max-width: 80%;
+      text-wrap: balance;
+    }
+  }
+
+  @media (any-pointer: coarse) and (min-width: 56.01rem) and (orientation: portrait) {
+    .hero__copy {
+      align-self: start;
+      margin-block-start: 8svh;
+    }
+  }
+}
+
 @media (max-width: 46rem) and (pointer: coarse),
        (max-width: 64rem) and (max-height: 34rem) and (pointer: coarse) {
   .home-page {
