@@ -710,9 +710,21 @@ function setActive(id) {
   });
 }
 
+const progressLine = document.querySelector(".topbar__progress");
+const profileTitle = document.getElementById("profile-title");
+
 function updateActiveNav() {
   const header = document.querySelector(".topbar");
   const headerOffset = header ? header.offsetHeight + 24 : 100;
+
+  const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
+  let progress = 0;
+  if (progressLine && profileTitle) {
+    // Use the heading's layout position so its reveal animation doesn't shift the start.
+    const start = profileTitle.offsetTop + profileTitle.offsetHeight - innerHeight;
+    const seen = scrollY - start;
+    if (seen > 0) progress = remaining <= 1 ? 1 : seen / (seen + remaining);
+  }
 
   let currentSection = null;
 
@@ -722,8 +734,10 @@ function updateActiveNav() {
     }
   });
 
+  if (progressLine) progressLine.style.transform = `scaleX(${progress})`;
+
   // The final section may be shorter than the space below the header.
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+  if (remaining <= 2) {
     setActive("contact");
   } else if (currentSection?.id) {
     setActive(currentSection.id);
@@ -739,6 +753,7 @@ if (sections.length) {
   window.addEventListener("scroll", updateActiveNav, { passive: true });
   window.addEventListener("resize", updateActiveNav);
   window.addEventListener("load", updateActiveNav);
+  new ResizeObserver(updateActiveNav).observe(document.body);
   updateActiveNav();
 }
 

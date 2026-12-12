@@ -115,6 +115,16 @@ button:focus-visible {
   background: var(--bg);
 }
 
+.topbar__progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
 .topbar__inner {
   display: flex;
   align-items: center;
@@ -578,6 +588,19 @@ button:focus-visible {
   pointer-events: none;
 }
 
+/* Match the space below the pinned hero as tablet browser controls collapse. */
+@supports (background: color-mix(in srgb, black, white)) {
+  @media (min-width: 46rem) and (min-height: 36rem) and (any-pointer: coarse) {
+    .hero-sequence.has-dive {
+      background-color: color-mix(in srgb, var(--brand) calc(var(--dive-background, 0) * 100%), var(--bg));
+    }
+
+    .has-dive .hero::before {
+      content: none;
+    }
+  }
+}
+
 .hero.is-diving .hero__copy {
   opacity: var(--dive-copy, 1);
   visibility: var(--line-visibility, visible);
@@ -719,7 +742,21 @@ button:focus-visible {
 .profile-tile:last-child { grid-column: span 2; }
 .profile-tile__title { font-weight: 720; font-size: clamp(1rem, 2.15vw, 1.95rem); line-height: 1.1; letter-spacing: -.04em; }
 .profile-tile__detail { grid-column: 1 / -1; align-self: end; max-width: 24ch; font-size: clamp(.8rem, 1.15vw, 1rem); line-height: 1.35; color: var(--muted); }
-.profile-tile__arrow { grid-area: 1 / 2; font-size: 1.12rem; line-height: 1; }
+.arrow-icon {
+  display: inline-block;
+  flex: none;
+  inline-size: .75em;
+  block-size: .75em;
+  background-color: currentColor;
+  clip-path: polygon(35% 0, 100% 0, 100% 65%, 85% 65%, 85% 26%, 11% 100%, 0 89%, 74% 15%, 35% 15%);
+  forced-color-adjust: none;
+}
+
+.profile-tile__arrow {
+  grid-area: 1 / 2;
+  margin-block-start: .12em;
+  font-size: 1.12rem;
+}
 .profile-tile__fill {
   position: absolute;
   inset: 0;
@@ -1393,6 +1430,23 @@ section,
   .hero__visual {
     width: 112%;
     margin-inline-start: -6%;
+  }
+}
+
+@media (max-width: 46rem) and (pointer: coarse),
+       (max-width: 64rem) and (max-height: 34rem) and (pointer: coarse) {
+  .home-page {
+    --font-sans: "Instrument Sans", system-ui, sans-serif;
+    --font-display: Epilogue, system-ui, sans-serif;
+    font-weight: 500;
+  }
+
+  .home-page :is(.hero__statement, .nav__link, .nav__langToggle) {
+    font-weight: 600;
+  }
+
+  .home-page .btn {
+    font-weight: 700;
   }
 }
 

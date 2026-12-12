@@ -22,6 +22,7 @@ let distance = 1;
 let pinTop = 0;
 let header = 0;
 let previousProgress = 0;
+let lastFrameTime = 0;
 let wasAtTop = scrollY <= 1;
 
 function measure() {
@@ -29,12 +30,13 @@ function measure() {
     sequence.classList.remove("has-dive");
     hero.classList.remove("is-diving", "is-entering");
     hero.removeAttribute("style");
+    sequence.style.removeProperty("--dive-background");
     previousProgress = 0;
     return;
   }
 
   header = document.querySelector(".topbar").offsetHeight;
-  distance = Math.round(Math.max(310, Math.min(660, innerHeight * 0.75)));
+  distance = Math.round(Math.max(365, Math.min(775, innerHeight * 0.88)));
   pinTop = Math.min(header, innerHeight - hero.offsetHeight);
   sequence.style.setProperty("--pin-top", `${pinTop}px`);
   sequence.style.setProperty("--dive-distance", `${distance}px`);
@@ -43,11 +45,25 @@ function measure() {
   schedule();
 }
 
-function paint() {
+function paint(time) {
   frame = 0;
   wasAtTop = scrollY <= 1;
   if (reduced.matches) return;
-  const progress = clamp((pinTop - sequence.getBoundingClientRect().top) / distance);
+  const bounds = sequence.getBoundingClientRect();
+  const target = clamp((pinTop - bounds.top) / distance);
+  const elapsed = Math.min(32, time - lastFrameTime);
+  lastFrameTime = time;
+
+  // Smooth large wheel and swipe steps without delaying jumps to other sections.
+  let progress = target;
+  if (previousProgress >= 0 && target > 0 && bounds.bottom > innerHeight / 2) {
+    const delta = target - previousProgress;
+    const step = elapsed / 280;
+    if (Math.abs(delta) > step) {
+      progress = previousProgress + Math.sign(delta) * step;
+      schedule();
+    }
+  }
   if (progress === previousProgress) return;
   previousProgress = progress;
 
@@ -62,11 +78,11 @@ function paint() {
     availableHeight / (head.height * brainHeight)
   );
   const framing = ease(.04, .56, progress);
-  const zoom = .22 * framing + .78 * ease(.29, .88, progress);
+  const zoom = .22 * framing + .78 * ease(.29, .80, progress);
   const scale = 1 + (fit - 1) * zoom;
   const x = (availableWidth * .5 - focusX) * framing;
   const y = (header + availableHeight * .5 - focusY) * framing;
-  const visualOpacity = 1 - ease(.81, .99, progress);
+  const visualOpacity = 1 - ease(.82, 1, progress);
 
   hero.classList.toggle("is-diving", progress > 0);
   if (progress > .04) hero.classList.remove("is-entering");
@@ -75,9 +91,9 @@ function paint() {
   hero.style.setProperty("--second-line-exit", `${-110 * ease(.07, .27, progress)}%`);
   hero.style.setProperty("--dive-copy", 1 - ease(.1, .32, progress));
   hero.style.setProperty("--dive-visual", visualOpacity);
-  hero.style.setProperty("--dive-photo", 1 - ease(.38, .68, progress));
+  hero.style.setProperty("--dive-photo", 1 - ease(.36, .65, progress));
   hero.style.setProperty("--dive-brain", ease(.055, .27, progress));
-  hero.style.setProperty("--dive-background", ease(.39, .68, progress) * visualOpacity);
+  sequence.style.setProperty("--dive-background", ease(.37, .65, progress) * visualOpacity);
   hero.style.setProperty("--line-visibility", progress >= .33 ? "hidden" : "visible");
 }
 
